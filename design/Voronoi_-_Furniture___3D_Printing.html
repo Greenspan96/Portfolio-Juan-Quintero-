@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Voronoi - Furniture + 3D Printing | Juan Quintero</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#0D2137',
+            brandBlueSoft: '#E0EAF5',
+            brandOrange: '#FF8E2B',
+            brandLinkHover: '#2e77ae'
+          },
+          fontFamily: {
+            oswald: ['Oswald', 'sans-serif'],
+            lato: ['Lato', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { font-family: 'Lato', sans-serif; color: #0D2137; background-color: #ffffff; margin: 0; padding: 0; overflow-x: hidden; }
+    h1, h2.font-heading, h3, .heading-oswald { font-family: 'Oswald', sans-serif; }
+    .resume-button { border: 3px solid #0D2137; border-radius: 32px; font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #0D2137; background: transparent; transition: all 0.25s ease-in-out; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .resume-button:hover { background-color: #0D2137; color: #E0EAF5; border-color: #E0EAF5; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13, 33, 55, 0.18); }
+    .nav-pill-link { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 15px; color: #0D2137; padding: 6px 16px; border-radius: 9999px; border: 2px solid transparent; transition: all 0.2s ease; text-decoration: none; }
+    .nav-pill-link:hover { border-color: #0D2137; background-color: rgba(224, 234, 245, 0.45); color: #0D2137; }
+    .nav-pill-active { border-color: #0D2137; background-color: #0D2137; color: #ffffff; }
+    .nav-pill-active:hover { background-color: #0D2137; color: #ffffff; }
+    .carousel-arrow-btn { background: rgba(13, 33, 55, 0.88); color: #ffffff; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; font-size: 20px; user-select: none; cursor: pointer; border: 2px solid rgba(255, 255, 255, 0.25); }
+    .carousel-arrow-btn:hover { background-color: #FF8E2B; border-color: #FF8E2B; transform: scale(1.08); box-shadow: 0 6px 16px rgba(255, 142, 43, 0.4); }
+    .back-to-top { border: 2px solid #0D2137; color: #0D2137; font-family: 'Oswald', sans-serif; font-weight: 600; border-radius: 24px; padding: 6px 18px; transition: all 0.2s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .back-to-top:hover { background-color: #0D2137; color: #ffffff; }
+    .thumb-item { border: 2px solid rgba(13, 33, 55, 0.2); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.2s ease; opacity: 0.72; }
+    .thumb-item:hover { opacity: 1; border-color: #0D2137; transform: translateY(-2px); }
+    .thumb-item.active { opacity: 1; border: 3px solid #FF8E2B; box-shadow: 0 6px 14px rgba(255, 142, 43, 0.25); }
+    .skill-pill { display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 9999px; border: 2px solid #0D2137; background-color: #E0EAF5; color: #0D2137; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 14px; transition: all 0.2s ease; }
+    .skill-pill:hover { background-color: #0D2137; color: #ffffff; }
+  </style>
+</head>
+<body class="bg-white text-brandNavy flex flex-col min-h-screen">
+<header class="fixed top-0 left-0 w-full z-50 bg-[#E1EDF4]/80 backdrop-blur-md border-b border-[#0D2137]/10 transition-all duration-300">
+<div class="max-w-[1360px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+<a aria-label="Juan Quintero - Home" class="flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-brandNavy rounded-xl" href="../a74b96398e86468e99ae0b9447ed415a/index.html">
+<div class="w-10 h-10 rounded-xl bg-white border-2 border-brandNavy p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
+<img alt="Juan Quintero Logo" class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrCFauW08yaYDuALTMUlZ78wPuiSwK1I0QsCeed_xzGWdoJn4dChUfCwLT3_7cymzwr4YT9gjR5yWggl_dG5mUPVIKX4msyIh8-67O2OKqZbq9j1TO4IBIrcB_Qdoq5hQ23yJgbLs1UBGYUIAQouGYjLckuz4S_n8Q6tQELw1UHCddXFTSc2LwvU9CCNbwWlNfeakbAnRGvw9HfrvuLhNWapQgzWQ7R_5L2Mjtj9dv0TX7ujEq80WUE6CkadABRibQ" data-stitch-original-src="c64c82164baf7c3b===../../images/jq_personal_brand_logo.jpg">
+</div>
+<span class="font-oswald uppercase text-xl font-bold tracking-wider text-brandNavy hidden sm:inline-block">JUAN QUINTERO</span>
+</a>
+<nav class="hidden md:flex items-center gap-2 lg:gap-4">
+<a class="nav-pill-link" href="../a74b96398e86468e99ae0b9447ed415a/index.html#about">About Me</a>
+<a aria-current="page" class="nav-pill-link nav-pill-active" href="../industrial-design/IndustrialDesign.html">Industrial Design</a>
+<a class="nav-pill-link" href="../graphic-design/GraphicDesign.html">Graphic Design</a>
+<a class="nav-pill-link" href="../ux-ui/UxUi.html">UX/UI</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="resume-button px-5 py-2 text-xs md:text-sm tracking-wider" href="mailto:juancquinteroma@gmail.com">Contact Me</a>
+<button aria-label="Toggle menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full text-brandNavy hover:bg-brandBlueSoft transition" id="mobile-menu-toggle">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</div>
+</div>
+<div class="hidden md:hidden bg-white/95 backdrop-blur-lg border-b border-brandNavy/10 px-6 py-4 flex flex-col gap-3" id="mobile-menu">
+<a class="py-2 text-base font-bold text-brandNavy hover:text-brandOrange" href="../a74b96398e86468e99ae0b9447ed415a/index.html#about">About Me</a>
+<a class="py-2 text-base font-bold text-brandOrange" href="../industrial-design/IndustrialDesign.html">Industrial Design</a>
+<a class="py-2 text-base font-bold text-brandNavy hover:text-brandOrange" href="../graphic-design/GraphicDesign.html">Graphic Design</a>
+<a class="py-2 text-base font-bold text-brandNavy hover:text-brandOrange" href="../ux-ui/UxUi.html">UX/UI</a>
+<div class="pt-2">
+<a class="resume-button w-full py-2.5 text-center text-sm" href="mailto:juancquinteroma@gmail.com">juancquinteroma@gmail.com</a>
+</div>
+</div>
+</header>
+
+<main class="w-full flex-grow pt-20">
+<section id="hero-section" class="w-full relative overflow-hidden bg-gradient-to-b from-[#E0EAF5]/65 via-white to-white py-12 md:py-16">
+<canvas id="hero-dots-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+<div class="absolute top-12 left-10 w-64 h-64 rounded-full bg-[#E0EAF5]/40 blur-3xl z-0 pointer-events-none"></div>
+<div class="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-[#FF8E2B]/10 blur-3xl z-0 pointer-events-none"></div>
+
+<div class="max-w-[1160px] mx-auto px-6 lg:px-10 relative z-10">
+<div class="mb-8 flex items-center justify-between">
+<a class="back-to-top text-xs uppercase tracking-wider bg-white/85 backdrop-blur-sm" href="../industrial-design/IndustrialDesign.html">
+<span>← Back</span>
+</a>
+<span class="font-oswald uppercase text-xs tracking-widest text-brandNavy/80 hidden sm:inline-block">
+          Industrial Design / Voronoi
+        </span>
+</div>
+
+<div class="text-center max-w-3xl mx-auto mb-10 flex flex-col items-center">
+<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brandBlueSoft border border-[#0D2137]/15 mb-4">
+<span class="w-2 h-2 rounded-full bg-brandOrange"></span>
+<span class="font-oswald uppercase tracking-widest text-xs font-semibold text-brandNavy">
+            Industrial Design · Case Study
+          </span>
+</div>
+<h1 class="font-oswald text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-brandNavy leading-tight">
+          Voronoi
+        </h1>
+<p class="font-lato text-lg sm:text-xl font-bold text-[#C45500] mt-2">
+          Product service system (PSS)
+        </p>
+<div class="w-16 h-1 bg-brandOrange rounded-full mt-5"></div>
+</div>
+
+<div class="mb-10 flex flex-col gap-4">
+<div class="relative w-full aspect-[16/8.5] rounded-3xl overflow-hidden bg-brandNavy/5 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 ease-out group">
+<img id="mainPreview" alt="Voronoi furniture with 3D-printed structural lattice joints" class="w-full h-full object-cover cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida/ALJJyrDiXb4acdQuzpoi2svs-I7Lf4rkN6y-0ZHSlU8Iu53WXEbePPuA4PRqY4Opnf7ugd4tBRCZijgWa3cNEpECyFTbuy9qI_abu46ochcQvD1hNd_Q7g6IqB_3Qlza9H1NvtSJNqHHz5-M1Yfbb4U2hZLO5UPrIShQYkj8_XHE4dk-FPrngdS86jz0AH_xQLhihN8hL9ROjDuFdhjIjGK3Zk09ioW9eedXHA_JTVPjZg6p7lRfS9cziij_1mPNLeoQ7BxTDuUVb3c8" data-stitch-original-src="e331d86cc7838f30===../../images/voronoi_furniture_3d_printing.jpg">
+<button aria-label="Previous image" class="carousel-arrow-btn absolute left-5 top-1/2 -translate-y-1/2" id="gallery-prev" type="button">❮</button>
+<button aria-label="Next image" class="carousel-arrow-btn absolute right-5 top-1/2 -translate-y-1/2" id="gallery-next" type="button">❯</button>
+<div class="absolute bottom-4 right-4 bg-brandNavy/85 group-hover:bg-brandOrange transition-colors duration-300 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full text-xs font-oswald uppercase tracking-wider pointer-events-none flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+<span id="gallery-counter">1 / 3</span>
+</div>
+</div>
+
+<div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl mx-auto w-full" id="thumbnail-gallery">
+<button class="thumb-item active aspect-[16/10]" data-index="0" type="button">
+<img alt="Voronoi furniture with 3D-printed structural lattice joints" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDiXb4acdQuzpoi2svs-I7Lf4rkN6y-0ZHSlU8Iu53WXEbePPuA4PRqY4Opnf7ugd4tBRCZijgWa3cNEpECyFTbuy9qI_abu46ochcQvD1hNd_Q7g6IqB_3Qlza9H1NvtSJNqHHz5-M1Yfbb4U2hZLO5UPrIShQYkj8_XHE4dk-FPrngdS86jz0AH_xQLhihN8hL9ROjDuFdhjIjGK3Zk09ioW9eedXHA_JTVPjZg6p7lRfS9cziij_1mPNLeoQ7BxTDuUVb3c8" data-stitch-original-src="e331d86cc7838f30===../../images/voronoi_furniture_3d_printing.jpg">
+</button>
+<button class="thumb-item aspect-[16/10]" data-index="1" type="button">
+<img alt="3D-printed generative Voronoi lattice furniture joint detail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrC8i404eSuj8ywLu5pe3ZZfvaVDvC00uMvBQuUKmzbmvt0kG7dwf5gjqgL2klcmFU9Hyws1GsphqZ3nTbfKxEq4tQ7V2BswSjq0TZjxfkyXZ-RnA_qezf6Zv4IUWyhOwseq5viYpyd-U4LiImn1NY3rqwZunQVsJnNwiDvBIC6qjmefyfxt8fYE8jleUj8Io76jCOz2mzl_rSQcZUWBwNEyEGuB3AHcy4adQIaOvqY1xzUZU8zFpDitDe83mXrZaJKsf5Y" data-stitch-original-src="249fa86b272da0f9===../../images/voronoi_3d_printed_joints.jpg">
+</button>
+<button class="thumb-item aspect-[16/10]" data-index="2" type="button">
+<img alt="Modular Voronoi furniture collection for Product Service System" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCroadLINB5HJHMNP8D5uTL392w0kwKy3nO2Zl9I0tkyL0FSWZkVeZU1INIskgXgnyjFrNkG88CV1SfWJglenU-fgqk3p1bvAvEQHCJTbV8WvyK0gof_UfpfBk4CMT1zEKUNdH26ilD_l-Q79N9w1LsBM0SvgW4qJFQihijJgbma3VJzWfu7OzuWNQucgURJktv4Xizkq873P6DtNeZn6PMnw3WkVpqQc-shq4V94YT8qAmkv81BeJhd9NEWKcBcMY" data-stitch-original-src="1954b1b286ba5f32===../../images/voronoi_pss_collection.jpg">
+</button>
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<div class="lg:col-span-7 bg-white/95 backdrop-blur-sm border-[3px] border-brandNavy rounded-3xl p-8 sm:p-10 shadow-sm flex flex-col justify-center">
+<div class="font-lato text-base sm:text-lg text-brandNavy/85 leading-relaxed space-y-4">
+<p>
+              This project aims to deliver high-quality furniture products enhanced by additive manufacturing. The goal was to offer both aesthetic value and functional services, such as product updates and the replacement of individual parts—ultimately extending the product’s lifecycle.
+            </p>
+<p>
+              The design-driven research and planning process led to the development of a viable business model, including a system of key partners and resources. Leveraging available technologies, I created a furniture line based on the Voronoi structure to standardize the visual identity and composition of the collection.
+            </p>
+</div>
+</div>
+
+<div class="lg:col-span-5 bg-white/95 backdrop-blur-sm border-[3px] border-brandNavy rounded-3xl p-8 sm:p-10 shadow-sm flex flex-col justify-center">
+<h2 class="font-oswald text-xl sm:text-2xl font-bold uppercase tracking-tight text-brandNavy mb-5">
+            Skills &amp; Tools Used
+          </h2>
+<ul class="flex flex-wrap gap-2.5">
+<li class="skill-pill">Illustrator</li>
+<li class="skill-pill">Rhinoceros</li>
+<li class="skill-pill">PSS</li>
+<li class="skill-pill">Conceptualization</li>
+<li class="skill-pill">InDesign</li>
+<li class="skill-pill">KeyShot</li>
+<li class="skill-pill">Product Presentation</li>
+<li class="skill-pill">3D Printing</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="w-full bg-brandBlueSoft text-brandNavy border-t border-brandNavy/15 mt-8">
+<div class="max-w-[1360px] mx-auto px-6 lg:px-12 py-16">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-brandNavy/20">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-brandOrange"></span>
+<span class="font-oswald uppercase text-xl font-bold tracking-wider text-brandNavy">Juan Quintero</span>
+</div>
+<p class="font-lato text-sm text-brandNavy/75 max-w-md">
+              Industrial, Visual &amp; UX Architect designing thoughtful physical products and seamless digital software.
+            </p>
+</div>
+<div>
+<a class="back-to-top text-xs uppercase tracking-wider" href="#"><span>↑ Back to Top</span></a>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-10 border-b border-brandNavy/20">
+<div class="flex flex-col gap-3">
+<span class="font-oswald uppercase text-xs font-bold tracking-widest text-brandNavy">Navigation</span>
+<div class="flex flex-col gap-2 font-lato text-sm text-brandNavy/80">
+<a class="hover:text-brandOrange transition-colors" href="../a74b96398e86468e99ae0b9447ed415a/index.html#about">About Me</a>
+<a class="hover:text-brandOrange transition-colors font-bold text-brandNavy" href="../industrial-design/IndustrialDesign.html">Industrial Design</a>
+<a class="hover:text-brandOrange transition-colors" href="../graphic-design/GraphicDesign.html">Graphic Design</a>
+<a class="hover:text-brandOrange transition-colors" href="../ux-ui/UxUi.html">UX/UI</a>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-oswald uppercase text-xs font-bold tracking-widest text-brandNavy">Social Presence</span>
+<div class="flex flex-col gap-2 font-lato text-sm text-brandNavy/80">
+<a class="hover:text-brandLinkHover transition-colors flex items-center gap-1.5" href="https://www.linkedin.com/in/juan-quintero96/" rel="noopener noreferrer" target="_blank"><span>LinkedIn</span><span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+<a class="hover:text-brandLinkHover transition-colors flex items-center gap-1.5" href="https://www.instagram.com/jcquinteroom_ph/" rel="noopener noreferrer" target="_blank"><span>Instagram</span><span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+<a class="hover:text-brandLinkHover transition-colors flex items-center gap-1.5" href="https://www.behance.net/juanCa96/" rel="noopener noreferrer" target="_blank"><span>Behance</span><span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</div>
+</div>
+<div class="flex flex-col gap-3 sm:col-span-2">
+<span class="font-oswald uppercase text-xs font-bold tracking-widest text-brandNavy">Direct Contact</span>
+<p class="font-lato text-sm text-brandNavy/80">Have an industrial product challenge or need a senior UX designer for your team?</p>
+<a class="font-oswald text-lg font-bold text-brandNavy hover:text-brandOrange transition-colors" href="mailto:juancquinteroma@gmail.com">Contact: juancquinteroma@gmail.com</a>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-lato text-xs text-brandNavy/70">
+<p>© 2026 Juan Quintero. All rights reserved.</p>
+<p class="text-right">Designed with technical precision and authentic industrial aesthetic.</p>
+</div>
+</div>
+</footer>
+</main>
+
+<div class="fixed inset-0 z-[100] hidden bg-brandNavy/90 backdrop-blur-sm items-center justify-center p-4 sm:p-8" id="lightbox-modal">
+<button aria-label="Close lightbox" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/15 text-white hover:bg-brandOrange flex items-center justify-center text-2xl transition cursor-pointer" id="lb-close" type="button">×</button>
+<button aria-label="Previous image" class="carousel-arrow-btn absolute left-4 sm:left-8 top-1/2 -translate-y-1/2" id="lb-prev" type="button">❮</button>
+<img alt="Enlarged project image" class="max-w-full max-h-[85vh] rounded-2xl border-2 border-white/20 shadow-2xl object-contain" id="lb-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDiXb4acdQuzpoi2svs-I7Lf4rkN6y-0ZHSlU8Iu53WXEbePPuA4PRqY4Opnf7ugd4tBRCZijgWa3cNEpECyFTbuy9qI_abu46ochcQvD1hNd_Q7g6IqB_3Qlza9H1NvtSJNqHHz5-M1Yfbb4U2hZLO5UPrIShQYkj8_XHE4dk-FPrngdS86jz0AH_xQLhihN8hL9ROjDuFdhjIjGK3Zk09ioW9eedXHA_JTVPjZg6p7lRfS9cziij_1mPNLeoQ7BxTDuUVb3c8" data-stitch-original-src="e331d86cc7838f30===../../images/voronoi_furniture_3d_printing.jpg">
+<button aria-label="Next image" class="carousel-arrow-btn absolute right-4 sm:right-8 top-1/2 -translate-y-1/2" id="lb-next" type="button">❯</button>
+</div>
+
+<script>
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    }
+
+    (function initProjectGallery() {
+      const mainPreview = document.getElementById('mainPreview');
+      const counterEl = document.getElementById('gallery-counter');
+      const thumbButtons = Array.from(document.querySelectorAll('#thumbnail-gallery .thumb-item'));
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+      const lightbox = document.getElementById('lightbox-modal');
+      const lbImage = document.getElementById('lb-image');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+      const lbClose = document.getElementById('lb-close');
+      if (!mainPreview || thumbButtons.length === 0) return;
+
+      const items = thumbButtons.map((btn) => {
+        const img = btn.querySelector('img');
+        return { src: img.getAttribute('src'), alt: img.getAttribute('alt') };
+      });
+      let currentIndex = 0;
+
+      function updateGallery(index) {
+        currentIndex = (index + items.length) % items.length;
+        mainPreview.src = items[currentIndex].src;
+        mainPreview.alt = items[currentIndex].alt;
+        if (lbImage) { lbImage.src = items[currentIndex].src; lbImage.alt = items[currentIndex].alt; }
+        if (counterEl) { counterEl.textContent = `${currentIndex + 1} / ${items.length}`; }
+        thumbButtons.forEach((btn, idx) => { btn.classList.toggle('active', idx === currentIndex); });
+      }
+
+      thumbButtons.forEach((btn, idx) => { btn.addEventListener('click', () => updateGallery(idx)); });
+      if (prevBtn) prevBtn.addEventListener('click', () => updateGallery(currentIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => updateGallery(currentIndex + 1));
+
+      if (lightbox && lbImage) {
+        mainPreview.addEventListener('click', () => {
+          lbImage.src = items[currentIndex].src;
+          lightbox.classList.remove('hidden');
+          lightbox.classList.add('flex');
+        });
+        if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); updateGallery(currentIndex - 1); });
+        if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); updateGallery(currentIndex + 1); });
+        if (lbClose) lbClose.addEventListener('click', () => { lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); });
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) { lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); }
+        });
+      }
+    })();
+
+    (function initHeroDotsGrid() {
+      const hero = document.getElementById('hero-section');
+      const canvas = document.getElementById('hero-dots-canvas');
+      if (!hero || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const spacing = 28, baseRadius = 1.35, maxRadius = 3.8, influenceRadius = 160;
+      const baseColor = { r: 13, g: 33, b: 55 }, activeColor = { r: 255, g: 142, b: 43 };
+      let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { targetX: -9999, targetY: -9999, x: -9999, y: -9999, active: false, intensity: 0 };
+      function resize() {
+        const rect = hero.getBoundingClientRect();
+        width = rect.width; height = rect.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(width * dpr)); canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        pointer.intensity += ((pointer.active ? 1 : 0) - pointer.intensity) * 0.12;
+        if (pointer.active) { pointer.x += (pointer.targetX - pointer.x) * 0.22; pointer.y += (pointer.targetY - pointer.y) * 0.22; }
+        const cols = Math.ceil(width / spacing) + 1, rows = Math.ceil(height / spacing) + 1;
+        const offsetX = ((width - (cols - 1) * spacing) / 2), offsetY = ((height - (rows - 1) * spacing) / 2);
+        for (let row = 0; row < rows; row++) {
+          const baseY = offsetY + row * spacing;
+          for (let col = 0; col < cols; col++) {
+            const baseX = offsetX + col * spacing;
+            let radius = baseRadius, alpha = 0.14, r = baseColor.r, g = baseColor.g, b = baseColor.b, drawX = baseX, drawY = baseY;
+            if (pointer.intensity > 0.01) {
+              const dx = pointer.x - baseX, dy = pointer.y - baseY, dist = Math.hypot(dx, dy);
+              if (dist < influenceRadius) {
+                const raw = 1 - dist / influenceRadius, falloff = raw * raw * (3 - 2 * raw) * pointer.intensity;
+                radius = baseRadius + (maxRadius - baseRadius) * falloff; alpha = 0.14 + 0.72 * falloff;
+                r = Math.round(baseColor.r + (activeColor.r - baseColor.r) * falloff);
+                g = Math.round(baseColor.g + (activeColor.g - baseColor.g) * falloff);
+                b = Math.round(baseColor.b + (activeColor.b - baseColor.b) * falloff);
+                if (dist > 0.5) { const pull = 6 * falloff; drawX += (dx / dist) * pull; drawY += (dy / dist) * pull; }
+              }
+            }
+            ctx.beginPath(); ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`; ctx.fill();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect(); pointer.targetX = e.clientX - rect.left; pointer.targetY = e.clientY - rect.top;
+        if (!pointer.active) { pointer.x = pointer.targetX; pointer.y = pointer.targetY; pointer.active = true; }
+      });
+      hero.addEventListener('mouseleave', () => { pointer.active = false; });
+      window.addEventListener('resize', resize);
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(hero);
+      resize(); requestAnimationFrame(draw);
+    })();
+  </script>
+
+</body></html>
