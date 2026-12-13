@@ -28,7 +28,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
           aria-label="Juan Quintero - Home"
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brandNavy rounded-xl shrink-0"
         >
-          <div className="w-10 h-10 rounded-xl bg-white border-2 border-brandNavy p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-none border-2 p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
             <ImageWithFallback
               src={BRAND_ASSETS.logoUrl}
               alt="Juan Quintero Logo"
